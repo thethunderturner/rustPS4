@@ -1,0 +1,61 @@
+pub const DT_NULL: i64 = 0;
+pub const DT_NEEDED: i64 = 0x00000001;
+pub const DT_RELA: i64 = 0x00000007;
+pub const DT_INIT: i64 = 0x0000000C;
+pub const DT_FINI: i64 = 0x0000000D;
+pub const DT_DEBUG: i64 = 0x00000015;
+pub const DT_TEXTREL: i64 = 0x00000016;
+pub const DT_INIT_ARRAY: i64 = 0x00000019;
+pub const DT_FINI_ARRAY: i64 = 0x0000001A;
+pub const DT_INIT_ARRAYSZ: i64 = 0x0000001B;
+pub const DT_FINI_ARRAYSZ: i64 = 0x0000001C;
+pub const DT_FLAGS: i64 = 0x0000001E;
+pub const DT_PREINIT_ARRAY: i64 = 0x00000020;
+pub const DT_PREINIT_ARRAYSZ: i64 = 0x00000021;
+
+// Sony ps4 specific dynamic tags
+pub const DT_SCE_FINGERPRINT: i64 = 0x61000007;
+pub const DT_SCE_ORIGINAL_FILENAME: i64 = 0x61000009;
+pub const DT_SCE_MODULE_INFO: i64 = 0x6100000D;
+pub const DT_SCE_NEEDED_MODULE: i64 = 0x6100000F;
+pub const DT_SCE_MODULE_ATTR: i64 = 0x61000011;
+pub const DT_SCE_EXPORT_LIB: i64 = 0x61000013;
+pub const DT_SCE_IMPORT_LIB: i64 = 0x61000015;
+pub const DT_SCE_IMPORT_LIB_ATTR: i64 = 0x61000019;
+pub const DT_SCE_HASH: i64 = 0x61000025;
+pub const DT_SCE_PLTGOT: i64 = 0x61000027;
+pub const DT_SCE_JMPREL: i64 = 0x61000029;
+pub const DT_SCE_PLTREL: i64 = 0x6100002B;
+pub const DT_SCE_PLTRELSZ: i64 = 0x6100002D;
+pub const DT_SCE_RELA: i64 = 0x6100002F;
+pub const DT_SCE_RELASZ: i64 = 0x61000031;
+pub const DT_SCE_RELAENT: i64 = 0x61000033;
+pub const DT_SCE_STRTAB: i64 = 0x61000035;
+pub const DT_SCE_STRSZ: i64 = 0x61000037;
+pub const DT_SCE_SYMTAB: i64 = 0x61000039;
+pub const DT_SCE_SYMENT: i64 = 0x6100003B;
+pub const DT_SCE_HASHSZ: i64 = 0x6100003D;
+pub const DT_SCE_SYMTABSZ: i64 = 0x6100003F;
+
+pub const STB_LOCAL: i32 = 0;
+pub const STB_GLOBAL: i32 = 1;
+pub const STB_WEAK: i32 = 2;
+
+pub const STT_NOTYPE: i32 = 0;
+pub const STT_OBJECT: i32 = 1;
+pub const STT_FUN: i32 = 2;
+pub const STT_SECTION: i32 = 3;
+pub const STT_FILE: i32 = 4;
+pub const STT_COMMON: i32 = 5;
+pub const STT_TLS: i32 = 6;
+pub const STT_LOOS: i32 = 10;
+pub const STT_SCE: i32 = 11; // module_start/module_stop
+pub const STT_HIOS: i32 = 12;
+pub const STT_LOPRO: i32 = 13;
+pub const STT_SPARC_REGISTER: i32 = 13;
+pub const STT_HIPROC: i32 = 15;
+
+pub const STV_DEFAULT: i32 = 0;
+pub const STV_INTERNAL: i32 = 1;
+pub const STV_HIDDEN: i32 = 2;
+pub const STV_PROTECTED: i32 = 3;

@@ -3,15 +3,47 @@ Important Documentation:
 - https://gabi.xinuos.com/elf/01-intro.html
 
 # Overview
-The goal of this crate is to load allocate load segments of the executable in memory, and allocate the needed memory in guest memory with the permissions specified in the segment headers.
+The loader is responsible for parsing PS4 executables, mapping their loadable segments into guest virtual memory, 
+and initializing those regions with the appropriate data and permissions.
+
+# ELF and SELF Formats
+PS4 executables, such as eboot.bin, may be encountered in either ELF or SELF format.
+
+## ELF File
+ELF (Executable and Linkable Format) describes an executable's structure, including its entry point, program headers, memory layout, and dynamic-linking information. Can be identified by the magic bytes: `4F 15 3D 1D`
+### Layout
+- ELF Header
+- ELF Program Header Table
+- Segment Data
+- Other Data
+
+## SELF (Signed ELF) 
+SELF (Signed ELF) Sony's container format built around ELF information. It adds metadata describing how executable data is stored and may involve encryption, compression, or additional processing. Can be identified by the magic bytes: `7F 45 4C 46`
+### Layout
+- SELF Header
+- SELF Segment Table
+- ELF Header
+- ELF Program Header Table
+- Stored Segment Data
+- Other Data
+
+### Structure
+**SELF Header:** The SELF header occupies 0x20 (32) bytes and contains information about the SELF container.\
+Importtant: `segment_count`: A 2-byte field at offset 0x18 specifying the number of SELF segment-table entries.
+
+**SELF Segment Table:** The segment table follows the SELF header in the layout Each entry occupies 0x20 (32) bytes and contains four 8-byte fields:
+- flags: Segment properties and associated ELF program-header index
+- file_offset: Where the segment's stored data begins in the SELF file
+- file_size: Size of the stored data
+- mem_size: Size recorded for the SELF segment
 
 # Analysis
 A typical PS4 game executable like an `eboot.bin`, can be of ELF format, or SELF short for Signed ELF (SELF is a Sony-specific container built around an ELF executable). A SELF adds Sony's container format around ELF information. SELF may be missing in some titles.\
 Consider the file like this:
-- SELF Header. Can be identified by the magic bytes: `4F 15 3D 1D`
-- SELF Segment Table (contains SELF segments)
-- ELF Header. Can be identified by the magic bytes: `7F 45 4C 46`
-- ELF program headers
+- SELF Header.  (size of the header is 0x20)
+- SELF Segment Table (contains SELF segments) (size of the table is 0x20 * segment_count - specified in the self header)
+- ELF Header.  (starts after the SELF segment table)
+- ELF Program Header Table
 - Segment data
 
 **Therefore**: SELF tells us where the executable data is stored, whereas ELF tells us where and how to load it into guest memory.

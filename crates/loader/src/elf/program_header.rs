@@ -17,7 +17,7 @@ pub struct ElfProgramHeader {
 impl ElfProgramHeader {
     pub fn read(reader: &mut impl Read) -> io::Result<Self> {
         Ok(Self {
-            p_type: PType::from_raw(&read_u32(reader)?),
+            p_type: PType::from_raw(read_u32(reader)?),
             p_flags: read_u32(reader)?,
             p_offset: read_u64(reader)?,
             p_vaddr: read_u64(reader)?,

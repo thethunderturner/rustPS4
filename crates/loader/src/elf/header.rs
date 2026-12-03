@@ -2,7 +2,7 @@ use std::io::{self, Read};
 
 use crate::helpers::{read_bytes, read_u16, read_u32, read_u64};
 
-#[derive(Debug)]
+#[derive(Debug, Default)]
 pub struct ElfHeader {
     pub magic: [u8; 4],
     pub class: u8,

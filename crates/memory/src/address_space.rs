@@ -1,7 +1,7 @@
 use crate::guest::{GuestMemory, overlaps};
 use crate::permissions::Permissions;
 
-#[derive(Debug)]
+#[derive(Debug, Default)]
 pub struct AddressSpace {
     regions: Vec<GuestMemory>,
 }

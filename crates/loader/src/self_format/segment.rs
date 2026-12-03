@@ -6,6 +6,8 @@ use std::fs::File;
 use std::io;
 use std::io::{Read, Seek, SeekFrom};
 
+pub const BUFFER_SIZE: usize = 64 * 1024; // 64 KB
+
 #[derive(Debug)]
 pub struct SelfSegment {
     pub flags: u64,
@@ -69,6 +71,7 @@ pub fn load_segment(
     Ok(())
 }
 
+// Load data in address space in chunkes of BUFFER_SIZE bytes.
 pub fn copy_segment(
     file: &mut File,
     space: &mut AddressSpace,
@@ -78,12 +81,12 @@ pub fn copy_segment(
 ) -> io::Result<()> {
     file.seek(SeekFrom::Start(file_offset))?;
 
-    let mut buffer = [0u8; crate::loader::BUFFER_SIZE];
+    let mut buffer = [0u8; BUFFER_SIZE];
     let mut remaining = file_size;
     let mut destination = guest_address;
 
     while remaining > 0 {
-        let chunk_size = remaining.min(crate::loader::BUFFER_SIZE as u64);
+        let chunk_size = remaining.min(BUFFER_SIZE as u64);
         let chunk_size =
             usize::try_from(chunk_size).map_err(|_| io::Error::other("Chunk size too large"))?;
 
